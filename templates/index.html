@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Tareas</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .form-container {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            display: flex;
+            gap: 10px;
+        }
+        
+        input[type="text"] {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+        
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        
+        button:hover {
+            background-color: #0056b3;
+        }
+        
+        .tareas-container {
+            margin-top: 20px;
+        }
+        
+        .tarea {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            margin: 10px 0;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        
+        .tarea:hover {
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .tarea.completada {
+            background-color: #d4edda;
+            border-color: #c3e6cb;
+            opacity: 0.7;
+        }
+        
+        .tarea-texto {
+            flex: 1;
+            margin-left: 15px;
+        }
+        
+        .tarea.completada .tarea-texto {
+            text-decoration: line-through;
+            color: #6c757d;
+        }
+        
+        .btn-completar {
+            background-color: #28a745;
+            padding: 8px 16px;
+            font-size: 14px;
+        }
+        
+        .btn-completar:hover {
+            background-color: #218838;
+        }
+        
+        .btn-completar:disabled {
+            background-color: #6c757d;
+            cursor: not-allowed;
+        }
+        
+        .sin-tareas {
+            text-align: center;
+            color: #6c757d;
+            font-style: italic;
+            padding: 40px;
+        }
+        
+        .contador {
+            text-align: center;
+            margin-top: 20px;
+            color: #6c757d;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📝 Gestor de Tareas</h1>
+        
+        <div class="form-container">
+            <form method="POST" action="/agregar">
+                <div class="form-group">
+                    <input type="text" name="texto_tarea" placeholder="Escribe una nueva tarea..." required>
+                    <button type="submit">Agregar Tarea</button>
+                </div>
+            </form>
+        </div>
+        
+        <div class="tareas-container">
+            {% if tareas %}
+                {% for tarea in tareas %}
+                <div class="tarea {% if tarea.hecho %}completada{% endif %}">
+                    <span class="tarea-id">#{{ tarea.id }}</span>
+                    <div class="tarea-texto">{{ tarea.texto }}</div>
+                    {% if not tarea.hecho %}
+                        <a href="/completar/{{ tarea.id }}">
+                            <button class="btn-completar">Completar</button>
+                        </a>
+                    {% else %}
+                        <button class="btn-completar" disabled>✓ Completada</button>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="sin-tareas">
+                    <p>🎉 ¡No tienes tareas pendientes!</p>
+                    <p>Agrega una nueva tarea usando el formulario de arriba.</p>
+                </div>
+            {% endif %}
+        </div>
+        
+        {% if tareas %}
+        <div class="contador">
+            Total: {{ tareas|length }} tareas | 
+            Completadas: {{ tareas|selectattr('hecho')|list|length }} | 
+            Pendientes: {{ tareas|rejectattr('hecho')|list|length }}
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

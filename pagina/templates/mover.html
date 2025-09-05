@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Mover{% endblock %}
+{% block content %}
+<section>
+  <h1>Calcular costo de movimiento (4x1000)</h1>
+  <form method="post">
+    <label>Monto a mover
+      <input type="number" name="monto" step="0.01" min="0" required>
+    </label>
+    <button type="submit">Calcular</button>
+  </form>
+
+  {% if costo is not none %}
+    <p>El costo es: <strong>${{ '%.2f'|format(costo) }}</strong></p>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora de Interés Compuesto</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; }
+    label { display: block; margin-top: 15px; }
+    input { margin-left: 10px; }
+    button { margin-top: 20px; padding: 10px 20px; }
+  </style>
+</head>
+<body>
+  <h1>Calcular efectivo anual en una cuenta de ahorros de alto rendimiento</h1>
+
+  {% if error %}
+    <div style="color: red; background-color: #ffe6e6; padding: 10px; border: 1px solid red; border-radius: 5px; margin-bottom: 20px;">
+      <strong>Error:</strong> {{ error }}
+    </div>
+  {% endif %}
+
+  <form method="post">
+    <label>Monto a ingresar al banco:
+      <input type="number" name="inicial" step="0.01" min="0.01" required 
+             value="{{ request.form.get('inicial', '') if request.method == 'POST' else '' }}">
+    </label>
+
+    <label>Meses que va a depositar:
+      <input type="number" name="meses" min="1" required 
+             value="{{ request.form.get('meses', '') if request.method == 'POST' else '' }}">
+    </label>
+
+    <label>Tasa de efectivo anual del banco (%):
+      <input type="number" name="tasa" step="0.01" min="0" required 
+             value="{{ request.form.get('tasa', '') if request.method == 'POST' else '' }}">
+    </label>
+
+    <button type="submit">Calcular</button>
+  </form>
+
+  {% if resultado is not none %}
+    <div style="color: green; background-color: #e6ffe6; padding: 10px; border: 1px solid green; border-radius: 5px; margin-top: 20px;">
+      <p><strong>Resultado:</strong></p>
+      <p>El valor final de la cuenta será: <strong>${{ '%.2f'|format(resultado) }}</strong></p>
+      <p><small>Interés ganado: ${{ '%.2f'|format(interes_ganado) }}</small></p>
+    </div>
+  {% endif %}
+</body>
+</html>

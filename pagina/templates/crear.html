@@ -1,0 +1,25 @@
+<h1>Calcular interés simple</h1>
+<form method="post">
+  <label>Valor inicial
+    <input type="number" name="inicial" step="0.01" min="0" required>
+  </label>
+  <label>Valor final
+    <input type="number" name="final" step="0.01" min="0" required>
+  </label>
+  <button type="submit" name="simple">Calcular simple</button>
+</form>
+
+<h1>Calcular interés compuesto</h1>
+<form method="post">
+  <label>Valor inicial
+    <input type="number" name="inicial" step="0.01" min="0" required>
+  </label>
+  <label>Valor final
+    <input type="number" name="final" step="0.01" min="0" required>
+  </label>
+  <button type="submit" name="compuesto">Calcular compuesto</button>
+</form>
+
+{% if tasa is not none %}
+  <p>La tasa {{ tipo }} es: <strong>{{ '%.2f'|format(tasa) }}%</strong></p>
+{% endif %}
